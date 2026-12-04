@@ -44,7 +44,7 @@ Deployed application: https://hasan-furkan-koprulu-79830.github.io/vistula-task-
 | title | TEXT | Not null |
 | description | TEXT | Optional |
 | completed | BOOLEAN | Default false |
-| category_id | BIGINT | Foreign key to categories(id) |
+| category_id | BIGINT | Required (NOT NULL), foreign key to categories(id) |
 
 ### One-to-many relationship
 
@@ -104,6 +104,16 @@ curl -X PATCH "https://lnrltvcywgfjcwzcglmk.supabase.co/rest/v1/tasks?id=eq.1" \
   -H "Authorization: Bearer sb_publishable_XyeYjmKC-VvUmvGNUO_2_w_iNZCw-8C" \
   -H "Content-Type: application/json" \
   -d '{"completed":true}'
+```
+
+### Move task 1 to another category
+
+```bash
+curl -X PATCH "https://lnrltvcywgfjcwzcglmk.supabase.co/rest/v1/tasks?id=eq.1" \
+  -H "apikey: sb_publishable_XyeYjmKC-VvUmvGNUO_2_w_iNZCw-8C" \
+  -H "Authorization: Bearer sb_publishable_XyeYjmKC-VvUmvGNUO_2_w_iNZCw-8C" \
+  -H "Content-Type: application/json" \
+  -d '{"category_id": 2}'
 ```
 
 ## Security note

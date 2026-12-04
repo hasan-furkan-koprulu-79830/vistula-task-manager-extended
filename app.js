@@ -8,6 +8,9 @@ let allCategories = [];
 // The task that is currently being edited.
 let editingTaskId = null;
 
+// Number of the newest task request.
+let lastTaskRequest = 0;
+
 // Load the Supabase URL and key from config.json.
 async function loadConfig() {
   const response = await fetch("config.json");
@@ -144,6 +147,9 @@ function showCategoryList() {
 
 // Load tasks and apply the two filters.
 async function loadTasks() {
+  // Increase the counter and remember this request number.
+  lastTaskRequest = lastTaskRequest + 1;
+  const requestNumber = lastTaskRequest;
   try {
     // Start with the base URL.
     let url = supabaseBaseUrl + "/tasks?select=*,categories(name)&order=id.asc";
@@ -164,12 +170,24 @@ async function loadTasks() {
     }
 
     const response = await fetch(url, { headers: getHeaders() });
+    // Ignore this answer if a newer request was started.
+    if (requestNumber !== lastTaskRequest) {
+      return;
+    }
     if (!response.ok) {
       throw new Error("Could not load tasks.");
     }
     const tasks = await response.json();
+    // Ignore this answer if a newer request was started.
+    if (requestNumber !== lastTaskRequest) {
+      return;
+    }
     showTasks(tasks);
   } catch (error) {
+    // Ignore old errors if a newer request was started.
+    if (requestNumber !== lastTaskRequest) {
+      return;
+    }
     showMessage("Could not load tasks: " + error.message, "error");
   }
 }

@@ -5,13 +5,13 @@ create table categories (
   name text not null
 );
 
--- Create the tasks table. Each task can point to one category.
+-- Create the tasks table. Every task must belong to a category.
 create table tasks (
   id bigint primary key generated always as identity,
   title text not null,
   description text,
   completed boolean default false,
-  category_id bigint references categories(id)
+  category_id bigint not null references categories(id)
 );
 
 -- Add three example categories.
