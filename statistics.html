@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Statistics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Task Statistics</h1>
+      <a href="index.html">Back to task list</a>
+    </header>
+
+    <p id="message" class="message"></p>
+
+    <section class="card">
+      <h2>Summary</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span id="total-count" class="stat-number">0</span>
+          <span class="stat-label">Total tasks</span>
+        </div>
+        <div class="stat-box">
+          <span id="completed-count" class="stat-number">0</span>
+          <span class="stat-label">Completed tasks</span>
+        </div>
+        <div class="stat-box">
+          <span id="incomplete-count" class="stat-number">0</span>
+          <span class="stat-label">Incomplete tasks</span>
+        </div>
+        <div class="stat-box">
+          <span id="completed-percentage" class="stat-number">0%</span>
+          <span class="stat-label">Completed percentage</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Tasks per category</h2>
+      <ul id="category-counts" class="category-counts"></ul>
+    </section>
+
+    <section class="card">
+      <button type="button" id="refresh-button">Refresh Statistics</button>
+      <p class="implemented-by">Implemented by student 79881</p>
+    </section>
+  </div>
+
+  <script src="statistics.js"></script>
+</body>
+</html>
